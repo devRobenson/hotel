@@ -1,0 +1,6 @@
+# Configuration base de données MySQL
+# Copier ce fichier en "config.properties" et renseigner le mot de passe.
+jdbc.admin.url=jdbc:mysql://localhost:3306/?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+jdbc.url=jdbc:mysql://localhost:3306/hotel_gestion?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+jdbc.user=root
+jdbc.password=
