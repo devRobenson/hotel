@@ -1,6 +1,7 @@
 # Configuration base de données MySQL
-# Copier ce fichier en "config.properties" et renseigner le mot de passe.
-jdbc.admin.url=jdbc:mysql://localhost:3306/?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
-jdbc.url=jdbc:mysql://localhost:3306/hotel_gestion?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+# Par défaut : instance dédiée sur le port 3307 (lancée par start-db.bat).
+# Pour utiliser le service MySQL80 (port 3306), adaptez les URLs et jdbc.password.
+jdbc.admin.url=jdbc:mysql://127.0.0.1:3307/?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+jdbc.url=jdbc:mysql://127.0.0.1:3307/hotel_gestion?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
 jdbc.user=root
 jdbc.password=

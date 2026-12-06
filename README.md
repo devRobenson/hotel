@@ -25,14 +25,18 @@ build.bat / run.bat / test.bat
 ## Prérequis
 
 - JDK 11+
-- MySQL Server 8.0 sur `localhost:3306`
+- MySQL Server 8.0 (le projet utilise une instance dédiée sur le port **3307**,
+  lancée par `start-db.bat`, données dans `../mysql-data` ;
+  pour utiliser le service MySQL80 sur 3306, adaptez `config.properties`)
 
 ## Installation
 
-1. `copy config.properties.example config.properties` puis renseigner `jdbc.password`.
-2. `build.bat` — compile dans `classes/`.
-3. `run.bat` — lance l'interface graphique.
-4. `test.bat` — lance les tests console.
+1. `start-db.bat` — démarre MySQL sur le port 3307 (premier lancement :
+   initialise `../mysql-data`, root sans mot de passe).
+2. `copy config.properties.example config.properties` (adapter si besoin).
+3. `build.bat` — compile dans `classes/`.
+4. `run.bat` — lance l'interface graphique.
+5. `test.bat` — lance les tests console.
 
 La base `hotel_gestion` et les tables (`chambre`, `client`, `reservation`)
 sont créées automatiquement au premier lancement, avec des données fictives.
