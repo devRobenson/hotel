@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion d'hôtel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Gestion d'hôtel</h1>
+</header>
+
+<nav>
+  <button class="onglet actif" data-onglet="chambres">Chambres</button>
+  <button class="onglet" data-onglet="clients">Clients</button>
+  <button class="onglet" data-onglet="reservations">Réservations</button>
+  <button class="onglet" data-onglet="synthese">Synthèse</button>
+</nav>
+
+<main>
+  <!-- ============ CHAMBRES ============ -->
+  <section id="chambres" class="page actif">
+    <form id="form-chambre" class="carte">
+      <h2>Chambre</h2>
+      <input type="hidden" id="ch-id">
+      <label>Numéro <input id="ch-numero" required></label>
+      <label>Tarif (FCFA/nuit) <input id="ch-tarif" type="number" min="1" required></label>
+      <label>Catégorie
+        <select id="ch-categorie">
+          <option>Standard</option><option>Confort</option><option>Suite</option>
+        </select>
+      </label>
+      <div class="boutons">
+        <button type="submit">Ajouter</button>
+        <button type="button" id="ch-modifier">Modifier</button>
+        <button type="button" id="ch-supprimer">Supprimer</button>
+        <button type="button" id="ch-nouveau">Nouveau</button>
+      </div>
+    </form>
+    <div class="carte">
+      <input id="ch-recherche" placeholder="Rechercher..." class="recherche">
+      <table id="table-chambres"></table>
+    </div>
+  </section>
+
+  <!-- ============ CLIENTS ============ -->
+  <section id="clients" class="page">
+    <form id="form-client" class="carte">
+      <h2>Client</h2>
+      <input type="hidden" id="cl-id">
+      <label>Nom <input id="cl-nom" required></label>
+      <label>Téléphone <input id="cl-tel" required></label>
+      <div class="boutons">
+        <button type="submit">Ajouter</button>
+        <button type="button" id="cl-modifier">Modifier</button>
+        <button type="button" id="cl-supprimer">Supprimer</button>
+        <button type="button" id="cl-nouveau">Nouveau</button>
+      </div>
+    </form>
+    <div class="carte">
+      <input id="cl-recherche" placeholder="Rechercher..." class="recherche">
+      <table id="table-clients"></table>
+    </div>
+  </section>
+
+  <!-- ============ RÉSERVATIONS ============ -->
+  <section id="reservations" class="page">
+    <form id="form-reservation" class="carte">
+      <h2>Réserver</h2>
+      <label>Chambre <select id="r-chambre"></select></label>
+      <label>Client <select id="r-client"></select></label>
+      <label>Arrivée <input id="r-arrivee" type="date" required></label>
+      <label>Départ <input id="r-depart" type="date" required></label>
+      <div class="boutons">
+        <button type="submit">Réserver</button>
+        <button type="button" id="r-annuler">Annuler séjour</button>
+        <button type="button" id="r-supprimer">Supprimer</button>
+        <button type="button" id="r-refresh">Rafraîchir</button>
+      </div>
+    </form>
+    <div class="carte">
+      <input id="r-recherche" placeholder="Rechercher..." class="recherche">
+      <table id="table-reservations"></table>
+    </div>
+  </section>
+
+  <!-- ============ SYNTHÈSE ============ -->
+  <section id="synthese" class="page">
+    <div class="carte">
+      <h2>Indicateurs</h2>
+      <label>Date <input id="s-date" type="date"></label>
+      <button id="s-calculer">Calculer</button>
+      <div id="s-resultats" class="resultats"></div>
+    </div>
+    <div class="carte">
+      <h2>Montant d'un séjour</h2>
+      <label>Nuits <input id="s-nuits" type="number" min="1" value="3"></label>
+      <label>Tarif/nuit <input id="s-tarif" type="number" min="1" value="15000"></label>
+      <button id="s-montant">Calculer</button>
+      <div id="s-montant-resultat" class="resultats"></div>
+    </div>
+    <div class="carte">
+      <h2>Réservations actives à la date</h2>
+      <table id="table-synthese"></table>
+    </div>
+  </section>
+</main>
+
+<footer id="statut">Prêt.</footer>
+<script src="app.js"></script>
+</body>
+</html>

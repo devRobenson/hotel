@@ -19,5 +19,6 @@ javac -encoding UTF-8 -cp "lib\mysql-connector-j-8.4.0.jar" -d classes ^
   src\hotel\ui\PanneauChambres.java ^
   src\hotel\ui\PanneauClients.java ^
   src\hotel\ui\PanneauReservations.java ^
-  src\hotel\ui\PanneauSynthese.java
+  src\hotel\ui\PanneauSynthese.java ^
+  src\hotel\web\ServeurWeb.java
 if %errorlevel%==0 (echo OK - lancez run.bat ou test.bat) else (echo ERREUR de compilation)
